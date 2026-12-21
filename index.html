@@ -199,9 +199,10 @@ footer{border-top:1px solid #ffffff18;padding:25px 4%;text-align:center;color:#a
 <a class="brand" href="index.html">سلف‌ساز تلگرام</a>
 <button class="menu-btn" id="menuButton">منو ☰</button>
 <nav class="menu" id="menu">
-<a href="index.html">صفحه اصلی</a>
-<a href="#" data-link="channel">چنل تلگرام</a>
-<a href="#" data-link="chat">گپ تلگرام</a>
+<a href="index.html">صفحه اصلی(همین‌جا)</a>
+<a href="https://t.me/Bat_self_bot">ربات تلگرام</a>
+<a href="https://t.me/Bat_self" data-link="channel">چنل تلگرام</a>
+<a href="https://t.me/Bat_self" data-link="chat">گپ تلگرام</a>
 <a href="etemad.html">اعتماد</a>
 <a href="#games">بازی‌ها</a>
 </nav>
@@ -372,14 +373,14 @@ setTimeout(()=>{target.className="robot";},selected.duration);
 }
 function faceConfused(target){target.className="robot confused";setTimeout(()=>target.className="robot",1500);}
 function randomShake(){
-if(Math.random()>.55)return;
+if(Math.random()>.5)return;
 visual.classList.add("shaking");
 setTimeout(()=>visual.classList.remove("shaking"),360);
 }
 function scheduleFace(){
 randomFace(robot);
 if(buddy.classList.contains("visible"))randomFace(buddyRobot);
-setTimeout(scheduleFace,Math.random()*3000+2200);
+setTimeout(scheduleFace,Math.random()*300000+2200);
 }
 function scheduleShake(){
 setTimeout(()=>{
