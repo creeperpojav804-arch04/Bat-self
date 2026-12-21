@@ -382,12 +382,7 @@ randomFace(robot);
 if(buddy.classList.contains("visible"))randomFace(buddyRobot);
 setTimeout(scheduleFace,Math.random()*300000+2200);
 }
-function scheduleShake(){
-setTimeout(()=>{
-randomShake();
-scheduleShake();
-},Math.random()*42000+32000);
-}
+
 
 let isDragging=false;
 let isThrowing=false;
