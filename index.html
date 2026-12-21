@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08040f">
+<meta name="description" content="معرفی سلف‌ساز تلگرام؛ مشاهده امکانات، تنظیمات و ابزارهای ربات سلف تلگرام.">
+<link rel="canonical" href="https://YOUR-DOMAIN/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:site_name" content="سلف‌ساز تلگرام">
+<meta property="og:title" content="سلف‌ساز تلگرام | SelfBot">
+<meta property="og:description" content="کارهای تکراری تلگرام را ساده‌تر و سریع‌تر انجام بده. با امکانات و تنظیمات سلف‌بات آشنا شو.">
+<meta property="og:url" content="https://YOUR-DOMAIN/">
+<meta property="og:image" content="https://YOUR-DOMAIN/og-image.jpg">
+<meta property="og:image:alt" content="سلف‌ساز تلگرام | SelfBot">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="سلف‌ساز تلگرام | SelfBot">
+<meta name="twitter:description" content="کارهای تکراری تلگرام را ساده‌تر و سریع‌تر انجام بده.">
+<meta name="twitter:image" content="https://YOUR-DOMAIN/og-image.jpg">
+<title>سلف‌ساز تلگرام | SelfBot</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#08040f;color:white;font-family:Vazirmatn,Tahoma,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 20%,#39165d,#160b25 40%,#08040f 80%);z-index:-1}
+.site-shell{opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity 1.2s ease,transform 1.2s ease,visibility 1.2s;pointer-events:none}
+body.ready .site-shell{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+#intro{position:fixed;inset:0;z-index:2000;background:#000;display:grid;place-items:center;opacity:1;visibility:visible;transition:opacity 1.25s ease,visibility 1.25s}
+#intro video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+#intro.done{opacity:0;visibility:hidden;pointer-events:none}
+header{height:80px;width:min(1100px,92%);margin:auto;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:20}
+.brand{font-size:20px;font-weight:900;color:white;text-decoration:none}
+.menu-btn{background:#ffffff0b;border:1px solid #ffffff25;border-radius:12px;padding:10px 17px;color:white;font:inherit;cursor:pointer}
+.menu{position:absolute;left:0;top:68px;width:210px;padding:8px;background:#1a1027;border:1px solid #ffffff20;border-radius:15px;opacity:0;visibility:hidden;transform:translateY(-15px);transition:.3s}
+.menu.open{opacity:1;visibility:visible;transform:translateY(0)}
+.menu a{display:block;text-decoration:none;color:#eee0ff;padding:12px;border-radius:9px;font-size:14px}
+.menu a:hover{background:#a35bff25}
+.hero{width:min(1100px,92%);min-height:620px;margin:auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px}
+.hero-text{animation:fromLeft 1s .25s both}
+.hero h1{font-size:clamp(38px,5vw,67px);line-height:1.5;margin:20px 0;font-weight:900}
+.hero h1 span{display:block;color:#c18aff}
+.hero p{color:#c0b0d1;font-size:17px}
+.tag{color:#c99aff;font-size:13px;font-weight:700}
+.button{display:inline-block;margin-top:25px;padding:12px 23px;border-radius:12px;background:linear-gradient(110deg,#8139ce,#bd83ff);color:white;text-decoration:none;font-weight:700;box-shadow:0 0 35px #a04fff55;transition:.3s}
+.button:hover{transform:translateY(-4px);box-shadow:0 0 50px #a04fff99}
+.visual{height:400px;position:relative;display:grid;place-items:center;animation:fromRight 1s .25s both}
+.core{width:200px;height:200px;border-radius:45px;background:linear-gradient(140deg,#d9b8ff,#883bcf,#371453);display:grid;place-items:center;box-shadow:0 0 45px #a04fff,0 0 120px #8e3cff88;transform:rotate(-8deg);animation:float 4s infinite ease-in-out}
+.robot{width:110px;height:85px;border:5px solid white;border-radius:25px;position:relative;transform:rotate(8deg);transition:transform .35s ease}
+.eye{position:absolute;top:25px;width:11px;height:11px;background:white;border-radius:50%;transition:all .13s ease}
+.eye:first-child{left:23px}
+.eye:nth-child(2){right:23px}
+.robot b{position:absolute;bottom:15px;left:35px;width:30px;height:10px;border-bottom:4px solid white;border-radius:50%;transition:.2s}
+.robot.blink .eye{height:2px;top:30px}
+.robot.closed .eye{height:2px;top:30px}
+.robot.down .eye{top:40px}
+.robot.confused{transform:rotate(13deg) translateY(3px)}
+.robot.confused .eye{top:39px}
+.robot.confused .eye:first-child{height:5px}
+.robot.confused .eye:nth-child(2){height:5px;top:35px}
+.robot.confused b{width:19px;height:13px;border:3px solid white;border-radius:50%;left:40px;bottom:13px}
+.robot.happy b{height:14px;width:34px;left:33px;border:0;border-bottom:4px solid white;border-radius:0 0 24px 24px}
+.robot.happy .eye{transform:scaleY(.75)}
+.robot.surprised b{width:13px;height:16px;left:43px;bottom:11px;border:3px solid white;border-radius:50%}
+.robot.sleepy .eye{height:3px;top:30px;opacity:.8}
+.robot.sleepy b{width:23px;height:5px;left:39px;border-bottom-width:3px}
+.robot.angry .eye{height:8px;top:27px}
+.robot.angry .eye:first-child{transform:rotate(25deg)}
+.robot.angry .eye:nth-child(2){transform:rotate(-25deg)}
+.robot.angry b{width:25px;height:4px;left:38px;bottom:18px;border-bottom:0;border-top:4px solid white;border-radius:50%}
+.robot.thinking{transform:rotate(13deg)}
+.robot.thinking .eye:first-child{top:29px}
+.robot.thinking .eye:nth-child(2){top:20px}
+.robot.thinking b{width:18px;height:8px;left:41px;border:3px solid white;border-bottom:0;border-radius:18px 18px 0 0}
+.robot.wink .eye:nth-child(2){height:2px;top:30px}
+.robot.wink b{width:28px;height:12px;left:36px;border-bottom-width:4px}
+.robot.excited .eye{width:13px;height:13px;top:22px}
+.robot.excited b{width:20px;height:17px;left:40px;border:3px solid white;border-radius:50%}
+.orbit{position:absolute;border:1px solid #c18aff55;border-radius:50%;width:360px;height:180px;transform:rotate(-25deg)}
+.orbit.two{width:420px;height:240px;transform:rotate(55deg);opacity:.5}
+.float-card{position:absolute;background:#21132fe8;border:1px solid #ffffff25;border-radius:14px;padding:12px 16px;box-shadow:0 10px 35px #0008;backdrop-filter:blur(10px);font-size:12px;animation:float 5s infinite ease-in-out;transition:transform .1s}
+.float-card small{display:block;color:#bba7d2;margin-top:4px}
+.card-one{top:65px;right:0}
+.card-two{bottom:65px;left:0}
+.visual.shaking .float-card{animation:shake .09s 3 linear}
+@keyframes shake{0%{translate:-9px -5px;rotate:-5deg}25%{translate:8px 7px;rotate:5deg}50%{translate:-7px 8px;rotate:4deg}75%{translate:9px -7px;rotate:-5deg}100%{translate:-9px -5px;rotate:-5deg}}
+section.content{width:min(850px,92%);margin:70px auto;text-align:center;padding:35px 0}
+h2{font-size:clamp(26px,4vw,40px);line-height:1.8}
+h2 span{color:#c18aff}
+.content p{color:#b9a9c8;line-height:2.5;font-size:15px}
+.panel{max-width:760px;margin:35px auto 0;border:1px solid #ffffff25;border-radius:20px;background:#100b19;overflow:hidden;text-align:right;box-shadow:0 20px 80px #0008}
+.panel-head{min-height:45px;border-bottom:1px solid #ffffff15;display:flex;align-items:center;justify-content:space-between;padding:10px 18px;color:#b8a4ca;font-size:11px;direction:ltr;gap:10px}
+.dots{display:flex;gap:5px;flex-shrink:0}
+.dots i{width:8px;height:8px;border-radius:50%;background:#b47aff}
+.panel-body{display:grid;grid-template-columns:145px 1fr;min-height:270px}
+.sidebar{padding:20px 12px;border-left:1px solid #ffffff15;display:flex;flex-direction:column;gap:17px;color:#a997bb;font-size:11px}
+.sidebar b{color:white}
+.panel-main{padding:22px}
+.panel-main h3{margin:0 0 8px}
+.panel-note{margin:0 0 18px;color:#a997bb;font-size:11px;line-height:2}
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.setting-row{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid #ffffff15;border-radius:11px;background:#ffffff06;font-size:12px}
+.setting-row strong{font-size:11px;white-space:nowrap}
+.status-on{color:#85efae}
+.status-off{color:#ff858b}
+.status-lock{color:#d8b7ff}
+.status-info{color:#d9bdff}
+.panel-tools{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+.panel-tool{padding:10px 13px;border:1px solid #ffffff20;border-radius:10px;background:#ffffff08;color:#e8dcf5;font:inherit;font-size:11px}
+.panel-tool.mode{background:#5dbbc633;border-color:#76d5e866;color:#b6f2fa}
+.panel-langs{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.panel-lang{padding:7px 12px;border-radius:9px;background:#a9434933;color:#ff9b9f;border:1px solid #ff777733;font-size:11px;direction:ltr}
+
+.setting-control{display:flex;align-items:center;gap:9px;min-width:0}
+.setting-control input[type=checkbox]{appearance:none;width:39px;height:22px;border-radius:20px;background:#51465f;position:relative;cursor:pointer;flex:none;transition:.2s}
+.setting-control input[type=checkbox]:checked{background:#7d43bd}
+.setting-control input[type=checkbox]:before{content:"";position:absolute;width:16px;height:16px;top:3px;right:3px;border-radius:50%;background:white;transition:.2s}
+.setting-control input[type=checkbox]:checked:before{right:20px}
+.setting-item{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid #ffffff15;border-radius:12px;background:#ffffff06;text-align:right}
+.setting-item label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:700}
+.setting-item small{font-size:10px;line-height:1.9;color:#ad9cbd}
+.setting-item input[type=text]{width:100%;padding:8px;border:1px solid #ffffff20;border-radius:8px;background:#08040f;color:white;font:inherit;font-size:11px}
+.action-button{border:1px solid #ffffff20;background:#ffffff0b;color:#eadcf8;padding:9px 12px;border-radius:9px;font:inherit;font-size:11px;cursor:pointer}
+.games-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:25px;text-align:right}
+.game-card{border:1px solid #ffffff20;border-radius:17px;background:#100b19;padding:16px;box-shadow:0 12px 35px #0005;min-width:0}
+.game-card h3{margin:0 0 8px;font-size:17px}
+.game-help{font-size:11px;line-height:2;color:#b9a9c8;min-height:44px}
+.ttt-board{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:250px;margin:15px auto}
+.ttt-cell{aspect-ratio:1;border:1px solid #ffffff24;border-radius:10px;background:#ffffff09;color:#fff;font-size:34px;font-weight:800;cursor:pointer}
+.ttt-cell:disabled{cursor:default;opacity:1}
+.game-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.chess-board{display:grid;grid-template-columns:repeat(8,1fr);width:min(100%,360px);margin:14px auto;border:3px solid #3c2851;border-radius:7px;overflow:hidden;direction:ltr;touch-action:manipulation}
+.chess-square{aspect-ratio:1;border:0;padding:0;display:grid;place-items:center;font-family:'Segoe UI Symbol',serif;font-size:clamp(20px,5vw,36px);cursor:pointer;position:relative}
+.chess-square.light{background:#eadcc7;color:#20162a}.chess-square.dark{background:#916fa2;color:#fff}
+.chess-square.selected{box-shadow:inset 0 0 0 4px #f4d35e}
+.chess-square.legal:after{content:"";width:24%;height:24%;border-radius:50%;background:#2c9b65aa;position:absolute}
+.chess-square.capture:after{content:"";position:absolute;inset:4px;border:3px solid #dc6464;border-radius:50%}
+.game-status{font-size:12px;text-align:center;color:#e5d6f5;min-height:25px;margin-top:8px}
+@media(max-width:700px){.games-wrap{grid-template-columns:1fr}}
+
+footer{border-top:1px solid #ffffff18;padding:25px 4%;text-align:center;color:#a997bb;font-size:12px}
+#buddy{position:fixed;z-index:100;width:76px;height:76px;display:grid;place-items:center;border-radius:23px;background:linear-gradient(140deg,#d9b8ff,#883bcf,#371453);box-shadow:0 0 30px #a04fff99,0 0 65px #8e3cff55;border:1px solid #ffffff55;opacity:0;visibility:hidden;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;left:50%;top:50%;transform:translate(-50%,-50%);transition:top 2.8s cubic-bezier(.22,.75,.25,1),left 2.8s cubic-bezier(.22,.75,.25,1),opacity .5s,visibility .5s;will-change:top,left}
+#buddy.visible{opacity:1;visibility:visible}
+#buddy.dragging{cursor:grabbing;transition:none;z-index:110}
+#buddy .robot{width:48px;height:38px;border-width:3px;border-radius:12px;transform:none}
+#buddy .robot:before{content:"";position:absolute;top:-10px;left:16px;width:12px;height:7px;border-top:3px solid white}
+#buddy .eye{width:5px;height:5px;top:11px;transform:translate(var(--look-x,0px),var(--look-y,0px))}
+#buddy .eye:first-child{left:9px}
+#buddy .eye:nth-child(2){right:9px}
+#buddy .robot b{width:14px;height:5px;left:14px;bottom:6px;border-bottom-width:2px}
+#buddy .robot.blink .eye,#buddy .robot.closed .eye{height:2px;top:13px}
+#buddy .robot.down .eye{top:17px}
+#buddy .robot.confused{transform:rotate(8deg)}
+#buddy .robot.confused .eye{top:16px}
+#buddy .robot.confused b{width:10px;height:7px;left:17px;bottom:5px;border-width:2px}
+#buddy .robot.happy b{height:8px;width:17px;left:13px;border-width:2px}
+#buddy .robot.surprised b{width:7px;height:9px;left:19px;bottom:5px;border-width:2px}
+#buddy .robot.sleepy .eye{height:2px;top:13px}
+#buddy .robot.angry .eye{height:4px;top:10px}
+#buddy .robot.angry b{width:12px;height:3px;left:15px;bottom:9px;border-width:0;border-top:2px solid white}
+#buddy .robot.thinking .eye:first-child{top:13px}
+#buddy .robot.thinking .eye:nth-child(2){top:8px}
+#buddy .robot.wink .eye:nth-child(2){height:2px;top:13px}
+#buddy .robot.excited .eye{width:6px;height:6px;top:9px}
+#buddy .robot.excited b{width:9px;height:9px;left:18px;bottom:4px;border-width:2px}
+#buddy.moving{box-shadow:0 0 40px #c18affcc,0 0 90px #8e3cff88}
+#buddy.shaking{animation:buddyShake .09s 3 linear}
+@keyframes buddyShake{0%{rotate:0deg}35%{rotate:-5deg}70%{rotate:5deg}100%{rotate:0deg}}
+@keyframes fromLeft{from{opacity:0;transform:translateX(-90px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fromRight{from{opacity:0;transform:translateX(90px)}to{opacity:1;transform:translateX(0)}}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -13px}}
+@media(max-width:700px){.hero{grid-template-columns:1fr;text-align:center;padding:35px 0 60px}.visual{height:300px;order:-1}.core{width:155px;height:155px}.robot{scale:.8}.orbit{width:280px;height:140px}.orbit.two{width:320px;height:190px}.card-one{top:15px;right:0}.card-two{bottom:15px;left:0}.panel-body{grid-template-columns:1fr}.sidebar{display:none}}
+@media(max-width:430px){.hero h1{font-size:39px}.hero p{font-size:14px}.float-card{padding:9px 11px;font-size:10px}.panel-main{padding:14px}.settings-grid{gap:6px}.setting-row{padding:9px 8px;font-size:11px}.setting-row strong{font-size:10px}.panel-head{font-size:10px}.panel-tools{gap:6px}.panel-tool{padding:9px 10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true">
+<video id="introVideo" src="/cube.mp4" autoplay muted playsinline preload="auto"></video>
+</div>
+<div class="site-shell" id="site">
+<header>
+<a class="brand" href="index.html">سلف‌ساز تلگرام</a>
+<button class="menu-btn" id="menuButton">منو ☰</button>
+<nav class="menu" id="menu">
+<a href="index.html">صفحه اصلی</a>
+<a href="#" data-link="channel">چنل تلگرام</a>
+<a href="#" data-link="chat">گپ تلگرام</a>
+<a href="etemad.html">اعتماد</a>
+<a href="#games">بازی‌ها</a>
+</nav>
+</header>
+<main>
+<div class="hero" id="hero">
+<div class="hero-text">
+<div class="tag">● معرفی ربات سلف تلگرام</div>
+<h1><span>ربات سلف</span><span>کم‌هزینه و بی‌دردسر</span></h1>
+<p>کارهای تکراری تلگرام را ساده‌تر و سریع‌تر انجام بده.</p>
+<a class="button" href="#about">بیشتر آشنا شو ←</a>
+</div>
+<div class="visual" id="visual">
+<div class="orbit"></div>
+<div class="orbit two"></div>
+<div class="core"><div class="robot" id="robot"><i class="eye"></i><i class="eye"></i><b></b></div></div>
+<div class="float-card card-one">B پیام‌های Bold<small>قالب‌بندی سریع</small></div>
+<div class="float-card card-two">◷ ساعت در نام<small>نمایش زمان</small></div>
+</div>
+</div>
+<section class="content" id="about">
+<div class="tag">آشنایی با سلف‌بات</div>
+<h2>تاحالا شده بخوای همه پیام‌هات<br><span>به صورت BOLD</span> نوشته بشن؟</h2>
+<p>یا بخوای یک ساعت همیشه توی اسمت باشه و واقعاً کار کنه؟</p>
+<p>بیا اینجا تا با ربات سلف آشنات کنم!<br>ربات سلف، ابزاری است که کارهای تکراری داخل پیام‌رسان تلگرام را به‌صورت خودکار انجام می‌دهد؛ کارهایی که انجام دستی آن‌ها ممکن است زمان‌بر باشد.</p>
+</section>
+<section class="content">
+<div class="tag">نمایی از محیط</div>
+<h2>نمونه‌ای از پنل</h2>
+<div class="panel">
+<div class="panel-head"><div class="dots"><i></i><i></i><i></i></div><span>SELF BOT PANEL</span><span class="status-on">● ONLINE</span></div>
+<div class="panel-body">
+<aside class="sidebar"><b>پنل مدیریت</b><span>تنظیمات حساب</span><span>تنظیمات پیام</span><span>حالت‌ها</span><span>پاک‌سازی</span></aside>
+<div class="panel-main">
+<h3>تنظیمات و قابلیت‌های سلف‌بات</h3>
+<p class="panel-note">هر گزینه را می‌توانی روشن یا خاموش کنی. توضیح هر قابلیت زیر همان گزینه نوشته شده است. این پنل نمایشی است و به ربات تلگرام وصل نیست.</p>
+<div class="settings-grid" id="settingsGrid">
+<div class="setting-item"><label>ساعت <span class="setting-control"><input type="checkbox" data-setting="clock" checked aria-label="ساعت"><b class="toggle-label">روشن</b></span></label><small>نمایش ساعت در نام یا بخش تعیین‌شده؛ مقدار زمان را می‌توانی تنظیم کنی.</small><input type="text" value="12:34" aria-label="متن ساعت" data-text="clockText"></div>
+<div class="setting-item"><label>بولد <span class="setting-control"><input type="checkbox" data-setting="bold"><b class="toggle-label">خاموش</b></span></label><small>قالب‌بندی متن پیام‌ها به‌صورت ضخیم (Bold).</small></div>
+<div class="setting-item"><label>تغییر فونت <span class="setting-control"><input type="checkbox" data-setting="fontChange"><b class="toggle-label">خاموش</b></span></label><small>فعال‌کردن امکان تبدیل نوشته‌ها به سبک‌های نوشتاری دیگر.</small></div>
+<div class="setting-item"><label>انتخاب فونت <span class="setting-control"><input type="checkbox" data-setting="fontSelect"><b class="toggle-label">خاموش</b></span></label><small>انتخاب فونت دلخواه برای متن‌هایی که ارسال می‌کنی.</small><input type="text" value="abc" aria-label="نمونه فونت" data-text="fontText"></div>
+<div class="setting-item"><label>منشی <span class="setting-control"><input type="checkbox" data-setting="secretary"><b class="toggle-label">خاموش</b></span></label><small>اجرای پاسخ یا متن از پیش‌تعریف‌شده برای پیام‌های ورودی؛ جزئیات به تنظیمات ربات بستگی دارد.</small></div>
+<div class="setting-item"><label>سین <span class="setting-control"><input type="checkbox" data-setting="seen"><b class="toggle-label">خاموش</b></span></label><small>مدیریت وضعیت خوانده‌شدن پیام‌ها طبق رفتار پشتیبانی‌شده در ربات.</small></div>
+<div class="setting-item"><label>بیو <span class="setting-control"><input type="checkbox" data-setting="bio"><b class="toggle-label">خاموش</b></span></label><small>تنظیم یا به‌روزرسانی متن بیوگرافی حساب.</small></div>
+<div class="setting-item"><label>آنتی‌لاگین <span class="setting-control"><input type="checkbox" data-setting="antiLogin"><b class="toggle-label">خاموش</b></span></label><small>گزینه‌ای برای محدودکردن یا هشدار درباره تلاش‌های ورود؛ عملکرد دقیق باید در خود ربات بررسی شود.</small></div>
+<div class="setting-item"><label>تایپ <span class="setting-control"><input type="checkbox" data-setting="typing"><b class="toggle-label">خاموش</b></span></label><small>نمایش وضعیت «در حال نوشتن» هنگام آماده‌سازی پیام.</small></div>
+<div class="setting-item"><label>فقط گیف <span class="setting-control"><input type="checkbox" data-setting="gifOnly"><b class="toggle-label">خاموش</b></span></label><small>محدودکردن حالت ارسال یا انتخاب محتوا به GIF.</small></div>
+<div class="setting-item"><label>فقط استیکر <span class="setting-control"><input type="checkbox" data-setting="stickerOnly"><b class="toggle-label">خاموش</b></span></label><small>محدودکردن حالت محتوا به استیکرها.</small></div>
+<div class="setting-item"><label>همه با هم <span class="setting-control"><input type="checkbox" data-setting="allTogether"><b class="toggle-label">خاموش</b></span></label><small>فعال‌کردن حالت ترکیبی برای انواع محتوای پشتیبانی‌شده.</small></div>
+<div class="setting-item"><label>بدون متن <span class="setting-control"><input type="checkbox" data-setting="noText"><b class="toggle-label">خاموش</b></span></label><small>حذف یا غیرفعال‌کردن متن همراه محتوا، در صورت پشتیبانی ربات.</small></div>
+<div class="setting-item"><label>فقط فحش <span class="setting-control"><input type="checkbox" data-setting="profanityOnly"><b class="toggle-label">خاموش</b></span></label><small>فیلتر نمایشی برای انتخاب پیام‌های دارای واژه‌های نامناسب؛ روشن‌کردنش به معنی تأیید ارسال آن‌ها نیست.</small></div>
+<div class="setting-item"><label>بازی <span class="setting-control"><input type="checkbox" data-setting="games"><b class="toggle-label">خاموش</b></span></label><small>فعال‌کردن بخش بازی‌ها در محیط پنل.</small></div>
+</div>
+<div class="panel-tools">
+<button class="action-button" type="button" data-action="deleteProfanity">🗑 حذف فحش‌ها</button>
+<button class="action-button" type="button" data-action="deleteMedia">🗑 حذف رسانه‌ها</button>
+</div>
+<p class="panel-note" id="panelActionStatus" aria-live="polite">دکمه‌های حذف فقط نمایشی هستند و چیزی از تلگرام پاک نمی‌کنند.</p>
+<div class="setting-item"><label>حالت اکشن <span class="setting-control"><input type="checkbox" data-setting="actionMode"><b class="toggle-label">خاموش</b></span></label><small>انتخاب حالت اجرای عملیات خودکار.</small></div>
+<div class="setting-item"><label>حالت متن <span class="setting-control"><input type="checkbox" data-setting="textMode"><b class="toggle-label">خاموش</b></span></label><small>فعال‌کردن تنظیمات مرتبط با متن و قالب‌بندی.</small></div>
+<div class="panel-langs">
+<label class="panel-lang"><input type="checkbox" data-setting="langEN"> 🇺🇸 EN</label>
+<label class="panel-lang"><input type="checkbox" data-setting="langRU"> 🇷🇺 RU</label>
+<label class="panel-lang"><input type="checkbox" data-setting="langCN"> 🇨🇳 CN</label>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="content" id="games">
+<div class="tag">بخش سرگرمی</div>
+<h2>بازی‌های <span>آنلاین</span></h2>
+<p>شطرنج و دوز را همین‌جا بازی کن؛ بازی‌ها داخل همین صفحه اجرا می‌شوند.</p>
+<div class="games-wrap">
+<div class="game-card">
+<h3>دوز (Tic-Tac-Toe)</h3><p class="game-help">با انتخاب خانه‌ها بازی کن. X شروع می‌کند و دو بازیکن می‌توانند نوبتی روی همین دستگاه بازی کنند.</p>
+<div class="ttt-board" id="tttBoard" aria-label="صفحه بازی دوز"></div>
+<div class="game-status" id="tttStatus">نوبت X</div>
+<div class="game-actions"><button class="action-button" id="tttReset">شروع دوباره</button></div>
+</div>
+<div class="game-card">
+<h3>شطرنج</h3><p class="game-help">مهره را انتخاب کن و سپس خانه مقصد را بزن. قوانین حرکت، کیش، مات و قلعه‌رفتن با موتور شطرنج بررسی می‌شوند.</p>
+<div class="chess-board" id="chessBoard" aria-label="صفحه شطرنج"></div>
+<div class="game-status" id="chessStatus">در حال آماده‌سازی شطرنج…</div>
+<div class="game-actions"><button class="action-button" id="chessUndo">حرکت قبل</button><button class="action-button" id="chessReset">شروع دوباره</button></div>
+</div>
+</div>
+</section>
+</main>
+<footer>SelfBot COPYRIGHT! 2026</footer>
+<div id="buddy" aria-label="ربات کوچک؛ برای حرکت دادن بکشید و برای پرتاب رها کنید">
+<div class="robot" id="buddyRobot"><i class="eye"></i><i class="eye"></i><b></b></div>
+</div>
+</div>
+<script>
+const intro=document.getElementById("intro");
+const introVideo=document.getElementById("introVideo");
+const menuButton=document.getElementById("menuButton");
+const menu=document.getElementById("menu");
+const robot=document.getElementById("robot");
+const visual=document.getElementById("visual");
+const hero=document.getElementById("hero");
+const buddy=document.getElementById("buddy");
+const buddyRobot=document.getElementById("buddyRobot");
+const eyes=buddyRobot.querySelectorAll(".eye");
+let introRevealed=false;
+
+function revealSite(){
+if(introRevealed)return;
+introRevealed=true;
+document.body.classList.add("ready");
+intro.classList.add("done");
+setTimeout(()=>intro.remove(),1400);
+updateBuddy();
+}
+
+introVideo.addEventListener("ended",revealSite,{once:true});
+introVideo.addEventListener("error",revealSite,{once:true});
+const introFallback=setTimeout(revealSite,18000);
+introVideo.play().then(()=>clearTimeout(introFallback)).catch(()=>revealSite());
+
+menuButton.addEventListener("click",()=>menu.classList.toggle("open"));
+document.addEventListener("click",event=>{
+if(!menu.contains(event.target)&&!menuButton.contains(event.target))menu.classList.remove("open");
+});
+document.querySelectorAll("[data-link]").forEach(link=>{
+link.addEventListener("click",event=>{
+event.preventDefault();
+alert(link.dataset.link==="channel"?"لینک چنل هنوز تنظیم نشده است.":"لینک گپ هنوز تنظیم نشده است.");
+});
+});
+
+const faceStates=[
+{state:"blink",duration:180,weight:3},
+{state:"closed",duration:850,weight:1},
+{state:"down",duration:700,weight:2},
+{state:"happy",duration:1100,weight:2},
+{state:"surprised",duration:650,weight:1},
+{state:"sleepy",duration:1200,weight:1},
+{state:"angry",duration:700,weight:1},
+{state:"thinking",duration:1300,weight:2},
+{state:"wink",duration:600,weight:1},
+{state:"excited",duration:850,weight:1},
+{state:"confused",duration:1100,weight:1}
+];
+function randomFace(target){
+const total=faceStates.reduce((sum,item)=>sum+item.weight,0);
+let pick=Math.random()*total;
+let selected=faceStates[0];
+for(const item of faceStates){pick-=item.weight;if(pick<=0){selected=item;break;}}
+target.className="robot "+selected.state;
+setTimeout(()=>{target.className="robot";},selected.duration);
+}
+function faceConfused(target){target.className="robot confused";setTimeout(()=>target.className="robot",1500);}
+function randomShake(){
+if(Math.random()>.45)return;
+visual.classList.add("shaking");
+if(buddy.classList.contains("visible"))buddy.classList.add("shaking");
+setTimeout(()=>{
+visual.classList.remove("shaking");buddy.classList.remove("shaking");
+},270);
+}
+function scheduleFace(){
+randomFace(robot);
+if(buddy.classList.contains("visible"))randomFace(buddyRobot);
+setTimeout(scheduleFace,Math.random()*3000+2200);
+}
+function scheduleShake(){
+setTimeout(()=>{
+randomShake();
+scheduleShake();
+},Math.random()*42000+32000);
+}
+
+let isDragging=false;
+let isThrowing=false;
+let dragPointerId=null;
+let previousPointer=null;
+let velocityX=0;
+let velocityY=0;
+let throwFrame=null;
+function clamp(value,min,max){return Math.max(min,Math.min(max,value));}
+function buddyBounds(){
+const half=buddy.offsetWidth/2;
+return {minX:half+5,maxX:Math.max(half+5,window.innerWidth-half-5),minY:half+5,maxY:Math.max(half+5,window.innerHeight-half-5)};
+}
+function setBuddyPosition(x,y){
+const bounds=buddyBounds();
+buddy.style.left=clamp(x,bounds.minX,bounds.maxX)+"px";
+buddy.style.top=clamp(y,bounds.minY,bounds.maxY)+"px";
+buddy.style.right="auto";
+buddy.style.bottom="auto";
+buddy.style.transform="translate(-50%,-50%)";
+}
+function currentBuddyPosition(){
+const rect=buddy.getBoundingClientRect();
+return {x:rect.left+rect.width/2,y:rect.top+rect.height/2};
+}
+function stopThrow(){
+if(throwFrame!==null)cancelAnimationFrame(throwFrame);
+throwFrame=null;
+isThrowing=false;
+}
+function throwBuddy(){
+stopThrow();
+let x=currentBuddyPosition().x;
+let y=currentBuddyPosition().y;
+let vx=velocityX;
+let vy=velocityY;
+if(Math.hypot(vx,vy)<1.2)return;
+isThrowing=true;
+let previousTime=performance.now();
+function step(now){
+const delta=Math.min(2,(now-previousTime)/16.67);
+previousTime=now;
+const bounds=buddyBounds();
+x+=vx*delta;
+y+=vy*delta;
+if(x<bounds.minX||x>bounds.maxX){x=clamp(x,bounds.minX,bounds.maxX);vx*=-.72;}
+if(y<bounds.minY||y>bounds.maxY){y=clamp(y,bounds.minY,bounds.maxY);vy*=-.72;}
+vx*=Math.pow(.965,delta);
+vy*=Math.pow(.965,delta);
+setBuddyPosition(x,y);
+if(Math.hypot(vx,vy)>.35){throwFrame=requestAnimationFrame(step);}
+else{throwFrame=null;isThrowing=false;}
+}
+throwFrame=requestAnimationFrame(step);
+}
+buddy.addEventListener("pointerdown",event=>{
+if(!buddy.classList.contains("visible"))return;
+event.preventDefault();
+stopThrow();
+isDragging=true;
+dragPointerId=event.pointerId;
+previousPointer={x:event.clientX,y:event.clientY,time:performance.now()};
+velocityX=0;velocityY=0;
+buddy.classList.add("dragging");
+buddy.classList.remove("moving");
+buddy.setPointerCapture(event.pointerId);
+});
+buddy.addEventListener("pointermove",event=>{
+if(!isDragging||event.pointerId!==dragPointerId)return;
+event.preventDefault();
+const now=performance.now();
+const dt=Math.max(1,now-previousPointer.time);
+const dx=event.clientX-previousPointer.x;
+const dy=event.clientY-previousPointer.y;
+velocityX=clamp(dx/dt*16.67,-35,35);
+velocityY=clamp(dy/dt*16.67,-35,35);
+setBuddyPosition(event.clientX,event.clientY);
+previousPointer={x:event.clientX,y:event.clientY,time:now};
+});
+function finishDrag(event){
+if(!isDragging||(event&&event.pointerId!==dragPointerId))return;
+isDragging=false;
+dragPointerId=null;
+buddy.classList.remove("dragging");
+throwBuddy();
+}
+buddy.addEventListener("pointerup",finishDrag);
+buddy.addEventListener("pointercancel",finishDrag);
+buddy.addEventListener("lostpointercapture",()=>{if(isDragging)finishDrag();});
+
+const positions=[
+{x:.12,y:.18},{x:.88,y:.18},{x:.88,y:.82},{x:.12,y:.82},
+{x:.5,y:.12},{x:.88,y:.5},{x:.5,y:.88},{x:.12,y:.5}
+];
+let lastPosition=-1;
+function moveBuddy(){
+if(isDragging||isThrowing||!buddy.classList.contains("visible"))return;
+let next;
+do{next=Math.floor(Math.random()*positions.length);}while(next===lastPosition);
+lastPosition=next;
+const p=positions[next];
+const bounds=buddyBounds();
+const x=clamp(window.innerWidth*p.x,bounds.minX,bounds.maxX);
+const y=clamp(window.innerHeight*p.y,bounds.minY,bounds.maxY);
+buddy.classList.add("moving");
+setBuddyPosition(x,y);
+lookAtCenter();
+setTimeout(()=>buddy.classList.remove("moving"),2900);
+}
+function lookAtCenter(){
+const rect=buddy.getBoundingClientRect();
+const x=window.innerWidth/2-(rect.left+rect.width/2);
+const y=window.innerHeight/2-(rect.top+rect.height/2);
+const angle=Math.atan2(y,x);
+const dx=Math.cos(angle)*3;
+const dy=Math.sin(angle)*3;
+eyes.forEach(eye=>{
+eye.style.setProperty("--look-x",dx+"px");
+eye.style.setProperty("--look-y",dy+"px");
+});
+}
+function updateBuddy(){
+const threshold=hero.getBoundingClientRect().bottom+window.scrollY;
+const active=window.scrollY>threshold-100;
+if(active&&!buddy.classList.contains("visible")){
+buddy.classList.add("visible");
+moveBuddy();
+}else if(!active&&buddy.classList.contains("visible")){
+buddy.classList.remove("visible");
+}
+lookAtCenter();
+}
+let moveTimer;
+function startMoving(){
+clearTimeout(moveTimer);
+moveTimer=setTimeout(()=>{
+if(buddy.classList.contains("visible")&&!isDragging&&!isThrowing)moveBuddy();
+startMoving();
+},Math.random()*19000+16000);
+}
+window.addEventListener("scroll",updateBuddy,{passive:true});
+window.addEventListener("resize",()=>{
+if(buddy.classList.contains("visible")){
+const pos=currentBuddyPosition();
+setBuddyPosition(pos.x,pos.y);
+lookAtCenter();
+}
+});
+// Interactive visual toggles for every panel setting.
+document.querySelectorAll('[data-setting]').forEach(input=>{
+const update=()=>{const label=input.closest('label')?.querySelector('.toggle-label');if(label)label.textContent=input.checked?'روشن':'خاموش';};
+input.addEventListener('change',update);update();
+});
+document.querySelectorAll('[data-action]').forEach(button=>button.addEventListener('click',()=>{
+document.getElementById('panelActionStatus').textContent=button.dataset.action==='deleteProfanity'?'این گزینه در پیش‌نمایش است؛ برای حذف واقعی باید به ربات متصل شود.':'این گزینه در پیش‌نمایش است؛ برای حذف واقعی رسانه‌ها باید به ربات متصل شود.';
+}));
+
+// Tic-tac-toe
+const tttBoard=document.getElementById('tttBoard');
+const tttStatus=document.getElementById('tttStatus');
+let tttCells=Array(9).fill(''),tttTurn='X',tttDone=false;
+const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function renderTtt(){
+tttBoard.innerHTML='';
+tttCells.forEach((value,i)=>{const b=document.createElement('button');b.className='ttt-cell';b.type='button';b.textContent=value;b.disabled=!!value||tttDone;b.setAttribute('aria-label','خانه '+(i+1)+' '+(value||'خالی'));b.addEventListener('click',()=>{if(tttDone||tttCells[i])return;tttCells[i]=tttTurn;const won=wins.some(line=>line.every(n=>tttCells[n]===tttTurn));if(won){tttStatus.textContent='برنده: '+tttTurn;tttDone=true;}else if(tttCells.every(Boolean)){tttStatus.textContent='مساوی!';tttDone=true;}else{tttTurn=tttTurn==='X'?'O':'X';tttStatus.textContent='نوبت '+tttTurn;}renderTtt();});tttBoard.appendChild(b);});
+}
+function resetTtt(){tttCells=Array(9).fill('');tttTurn='X';tttDone=false;tttStatus.textContent='نوبت X';renderTtt();}
+document.getElementById('tttReset').addEventListener('click',resetTtt);resetTtt();
+
+// Chess: chess.js enforces full legal chess rules. CDN required for this game.
+const chessBoard=document.getElementById('chessBoard'),chessStatus=document.getElementById('chessStatus');
+let chessGame=null,chessSelected=null;
+const chessGlyph={w:{k:'♔',q:'♕',r:'♖',b:'♗',n:'♘',p:'♙'},b:{k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'}};
+function chessMessage(){if(!chessGame)return 'موتور شطرنج بارگذاری نشد؛ اتصال اینترنت را بررسی کن.';if(chessGame.isCheckmate())return 'کیش‌ومات! برنده: '+(chessGame.turn()==='w'?'سیاه':'سفید');if(chessGame.isDraw())return 'بازی مساوی شد.';return (chessGame.turn()==='w'?'نوبت سفید':'نوبت سیاه')+(chessGame.isCheck()?' — کیش!':'');}
+function renderChess(){
+if(!chessGame)return;chessBoard.innerHTML='';
+const moves=chessSelected?chessGame.moves({square:chessSelected,verbose:true}):[];
+for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+const square='abcdefgh'[c]+(8-r),piece=chessGame.get(square),b=document.createElement('button');
+b.type='button';b.className='chess-square '+((r+c)%2?'dark':'light');
+if(square===chessSelected)b.classList.add('selected');
+if(moves.some(m=>m.to===square))b.classList.add(piece?'capture':'legal');
+b.textContent=piece?chessGlyph[piece.color][piece.type]:'';b.setAttribute('aria-label',square+(piece?' '+piece.type:''));
+b.addEventListener('click',()=>chessClick(square));chessBoard.appendChild(b);
+}
+chessStatus.textContent=chessMessage();
+}
+function chessClick(square){
+if(!chessGame||chessGame.isGameOver())return;
+const piece=chessGame.get(square);
+if(chessSelected){
+try{const result=chessGame.move({from:chessSelected,to:square,promotion:'q'});if(result){chessSelected=null;renderChess();return;}}catch(e){}
+}
+chessSelected=piece&&piece.color===chessGame.turn()?square:null;renderChess();
+}
+function initChess(){if(typeof Chess==='undefined'){chessStatus.textContent='موتور شطرنج بارگذاری نشد؛ اینترنت را بررسی کن.';return;}chessGame=new Chess();chessSelected=null;renderChess();}
+document.getElementById('chessReset').addEventListener('click',initChess);
+document.getElementById('chessUndo').addEventListener('click',()=>{if(chessGame){chessGame.undo();chessSelected=null;renderChess();}});
+const chessScript=document.createElement('script');chessScript.src='https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js';chessScript.onload=initChess;chessScript.onerror=()=>{chessStatus.textContent='بارگذاری موتور شطرنج ممکن نشد؛ اتصال اینترنت را بررسی کن.';};document.head.appendChild(chessScript);
+
+setTimeout(scheduleFace,2500);
+setTimeout(scheduleShake,6000);
+startMoving();
+updateBuddy();
+</script>
+</body>
+</html>
