@@ -30,8 +30,8 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background:rad
 body.ready .site-shell{opacity:1;visibility:visible;transform:none;pointer-events:auto}
 #intro{position:fixed;inset:0;z-index:2000;background:#000;display:grid;place-items:center;opacity:1;visibility:visible;transition:opacity 1.25s ease,visibility 1.25s}
 #introGate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center}
-.intro-cube{width:142px;height:142px;border-radius:34px;background:linear-gradient(140deg,#d9b8ff,#883bcf,#371453);display:grid;place-items:center;box-shadow:0 0 42px #a04fff88,0 0 115px #8e3cff44;transform:rotate(-8deg);animation:introFloat 4s ease-in-out infinite}
-.intro-cube .robot{transform:rotate(8deg) scale(.9)}
+.intro-cube{width:142px;height:142px;border-radius:34px;background:linear-gradient(140deg,#d9b8ff,#883bcf,#371453);display:grid;place-items:center;box-shadow:0 0 42px #a04fff88,0 0 115px #8e3cff44;transform:rotate(-8deg)}
+.intro-cube .robot{transform:rotate(8deg) scale(.9)!important}
 #introStart{border:0;background:transparent;color:#666;font:600 15px Vazirmatn,Tahoma,sans-serif;padding:9px 18px;cursor:pointer;letter-spacing:.1px}
 #introStart:active{color:#999}
 #introHint{min-height:22px;color:#666;font-size:12px}
@@ -39,7 +39,6 @@ body.ready .site-shell{opacity:1;visibility:visible;transform:none;pointer-event
 #intro.playing #introGate{display:none}
 #intro.playing #introVideo{display:block}
 #intro.done{opacity:0;visibility:hidden;pointer-events:none}
-@keyframes introFloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
 header{height:80px;width:min(1100px,92%);margin:auto;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:20}
 .brand{font-size:20px;font-weight:900;color:white;text-decoration:none}
 .menu-btn{background:#ffffff0b;border:1px solid #ffffff25;border-radius:12px;padding:10px 17px;color:white;font:inherit;cursor:pointer}
@@ -149,7 +148,7 @@ h2 span{color:#c18aff}
 .game-status{font-size:12px;text-align:center;color:#e5d6f5;min-height:25px;margin-top:8px}
 @media(max-width:700px){.games-wrap{grid-template-columns:1fr}}
 footer{border-top:1px solid #ffffff18;padding:25px 4%;text-align:center;color:#a997bb;font-size:12px}
-#buddy{position:fixed;z-index:100;width:76px;height:76px;display:grid;place-items:center;border-radius:23px;background:linear-gradient(140deg,#d9b8ff,#883bcf,#371453);box-shadow:0 0 30px #a04fff99,0 0 65px #8e3cff55;border:1px solid #ffffff55;opacity:0;visibility:hidden;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;left:50%;top:50%;transform:translate(-50%,-50%);transition:top 4.6s cubic-bezier(.2,.72,.2,1),left 4.6s cubic-bezier(.2,.72,.2,1),opacity .5s,visibility .5s;will-change:top,left}
+#buddy{position:fixed;z-index:100;width:76px;height:76px;display:grid;place-items:center;border-radius:23px;background:linear-gradient(140deg,#d9b8ff,#883bcf,#371453);box-shadow:0 0 30px #a04fff99,0 0 65px #8e3cff55;border:1px solid #ffffff55;opacity:0;visibility:hidden;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;left:50%;top:50%;transform:translate(-50%,-50%);transition:top 5.5s cubic-bezier(.2,.72,.2,1),left 5.5s cubic-bezier(.2,.72,.2,1),opacity .5s,visibility .5s;will-change:top,left}
 #buddy.visible{opacity:1;visibility:visible}
 #buddy.dragging{cursor:grabbing;transition:none;z-index:110}
 #buddy .robot{width:48px;height:38px;border-width:3px;border-radius:12px;transform:none}
@@ -325,11 +324,6 @@ setTimeout(()=>{if(intro.isConnected)intro.remove();},1400);
 updateBuddy();
 }
 
-// FIX: 4-second fallback — if the video has not started playing, load the main page anyway.
-setTimeout(()=>{
-if(!introStarted)revealSite();
-},4000);
-
 async function startIntroVideo(){
 if(introStarted||introRevealed)return;
 introStarted=true;
@@ -389,24 +383,24 @@ let pick=Math.random()*total;
 let selected=faceStates[0];
 for(const item of faceStates){pick-=item.weight;if(pick<=0){selected=item;break;}}
 target.className="robot "+selected.state;
-setTimeout(()=>{target.className="robot";},selected.duration);
+setTimeout(()=>{if(target.isConnected)target.className="robot";},selected.duration);
 }
 function faceConfused(target){target.className="robot confused";setTimeout(()=>target.className="robot",1500);}
 function randomShake(){
-if(Math.random()>.5)return;
+if(Math.random()>.22)return;
 visual.classList.add("shaking");
 setTimeout(()=>visual.classList.remove("shaking"),360);
 }
 function scheduleFace(){
 randomFace(robot);
 if(buddy.classList.contains("visible"))randomFace(buddyRobot);
-setTimeout(scheduleFace,Math.random()*300000+2200);
+setTimeout(scheduleFace,Math.random()*4000+4000);
 }
 // FIX: scheduleShake was undefined, which threw ReferenceError and stopped
 // the rest of the script (startMoving / updateBuddy never ran).
 function scheduleShake(){
 randomShake();
-setTimeout(scheduleShake,Math.random()*18000+12000);
+setTimeout(scheduleShake,Math.random()*20000+25000);
 }
 
 let isDragging=false;
@@ -499,8 +493,7 @@ buddy.addEventListener("pointercancel",finishDrag);
 buddy.addEventListener("lostpointercapture",()=>{if(isDragging)finishDrag();});
 
 const positions=[
-{x:.12,y:.18},{x:.88,y:.18},{x:.88,y:.82},{x:.12,y:.82},
-{x:.5,y:.12},{x:.88,y:.5},{x:.5,y:.88},{x:.12,y:.5}
+{x:.12,y:.15},{x:.88,y:.15},{x:.88,y:.85},{x:.12,y:.85}
 ];
 let lastPosition=-1;
 let moveTimeout=null;
@@ -517,7 +510,7 @@ buddy.classList.add("moving");
 setBuddyPosition(x,y);
 lookAtCenter();
 clearTimeout(moveTimeout);
-moveTimeout=setTimeout(()=>buddy.classList.remove("moving"),4700);
+moveTimeout=setTimeout(()=>buddy.classList.remove("moving"),5500);
 }
 function lookAtCenter(){
 const rect=buddy.getBoundingClientRect();
@@ -531,16 +524,24 @@ eye.style.setProperty("--look-x",dx+"px");
 eye.style.setProperty("--look-y",dy+"px");
 });
 }
+let gazeFrame=null;
+function trackCenter(){
+if(!buddy.classList.contains("visible")){gazeFrame=null;return;}
+lookAtCenter();
+gazeFrame=requestAnimationFrame(trackCenter);
+}
 function updateBuddy(){
 const threshold=hero.getBoundingClientRect().bottom+window.scrollY;
 const active=window.scrollY>threshold-100;
 if(active&&!buddy.classList.contains("visible")){
 buddy.classList.add("visible");
 moveBuddy();
+if(gazeFrame===null)trackCenter();
 }else if(!active&&buddy.classList.contains("visible")){
 buddy.classList.remove("visible");
+if(gazeFrame!==null)cancelAnimationFrame(gazeFrame);
+gazeFrame=null;
 }
-lookAtCenter();
 }
 let moveTimer;
 function startMoving(){
@@ -548,7 +549,7 @@ clearTimeout(moveTimer);
 moveTimer=setTimeout(()=>{
 if(buddy.classList.contains("visible")&&!isDragging&&!isThrowing)moveBuddy();
 startMoving();
-},Math.random()*26000+22000);
+},6000);
 }
 window.addEventListener("scroll",updateBuddy,{passive:true});
 window.addEventListener("resize",()=>{
@@ -610,12 +611,20 @@ document.getElementById('chessReset').addEventListener('click',initChess);
 document.getElementById('chessUndo').addEventListener('click',()=>{if(chessGame){chessGame.undo();chessSelected=null;renderChess();}});
 function loadChessEngine(urls,index=0){
 if(index>=urls.length){chessStatus.textContent='بارگذاری موتور شطرنج ممکن نشد؛ اتصال اینترنت را بررسی کن.';return;}
-const script=document.createElement('script');script.src=urls[index];script.onload=initChess;script.onerror=()=>loadChessEngine(urls,index+1);document.head.appendChild(script);
+const script=document.createElement('script');
+script.src=urls[index];
+script.onload=()=>{if(typeof Chess==='function')initChess();else loadChessEngine(urls,index+1);};
+script.onerror=()=>loadChessEngine(urls,index+1);
+document.head.appendChild(script);
 }
-loadChessEngine(['https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js','https://cdn.jsdelivr.net/npm/chess.js@0.10.3/chess.min.js']);
+loadChessEngine([
+'https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js',
+'https://cdn.jsdelivr.net/npm/chess.js@0.10.3/chess.min.js',
+'https://unpkg.com/chess.js@0.10.3/chess.min.js'
+]);
 
 setTimeout(scheduleFace,2500);
-setTimeout(scheduleShake,18000);
+setTimeout(scheduleShake,20000);
 startMoving();
 updateBuddy();
 </script>
