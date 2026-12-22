@@ -54,6 +54,18 @@ header{height:80px;width:min(1100px,92%);margin:auto;display:flex;align-items:ce
 .tag{color:#c99aff;font-size:13px;font-weight:700}
 .button{display:inline-block;margin-top:25px;padding:12px 23px;border-radius:12px;background:linear-gradient(110deg,#8139ce,#bd83ff);color:white;text-decoration:none;font-weight:700;box-shadow:0 0 35px #a04fff55;transition:.3s}
 .button:hover{transform:translateY(-4px);box-shadow:0 0 50px #a04fff99}
+.hero-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:27px;max-width:620px}
+.neon-link{--neon-a:#a855f7;--neon-b:#55cfff;position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;min-height:66px;padding:13px 10px;border-radius:16px;background:linear-gradient(135deg,#171022,#0b1020);color:#fff;text-decoration:none;font-size:14px;font-weight:800;overflow:hidden;box-shadow:0 0 22px color-mix(in srgb,var(--neon-a) 22%,transparent);transition:transform .25s ease,box-shadow .25s ease}
+.neon-link:before{content:"";position:absolute;inset:-150%;z-index:-2;background:conic-gradient(from 0deg,transparent 0 30%,var(--neon-a) 38%,var(--neon-b) 48%,transparent 56% 100%);animation:neonSpin 3.2s linear infinite}
+.neon-link:after{content:"";position:absolute;inset:2px;z-index:-1;border-radius:14px;background:linear-gradient(135deg,#171022,#0b1020)}
+.neon-link span{position:relative;text-shadow:0 0 12px color-mix(in srgb,var(--neon-b) 55%,white)}
+.neon-link:hover{transform:translateY(-5px) scale(1.025);box-shadow:0 0 30px color-mix(in srgb,var(--neon-b) 42%,transparent)}
+.bot-link{--neon-a:#a855f7;--neon-b:#65d5ff}
+.channel-link{--neon-a:#65d5ff;--neon-b:#a855f7}
+.group-link{--neon-a:#8b5cf6;--neon-b:#38bdf8}
+@keyframes neonSpin{to{transform:rotate(360deg)}}
+@media(max-width:700px){.hero-links{max-width:520px;margin:24px auto 0;gap:9px}.neon-link{min-height:60px;font-size:12px;padding:10px 6px}}
+@media(max-width:430px){.hero-links{gap:7px}.neon-link{min-height:57px;font-size:11px;border-radius:13px}.neon-link:after{border-radius:11px}}
 .visual{height:400px;position:relative;display:grid;place-items:center;animation:fromRight 1s .25s both}
 .core{width:200px;height:200px;border-radius:45px;background:linear-gradient(140deg,#d9b8ff,#883bcf,#371453);display:grid;place-items:center;box-shadow:0 0 45px #a04fff,0 0 120px #8e3cff88;transform:rotate(-8deg);animation:float 4s infinite ease-in-out}
 .robot{width:110px;height:85px;border:5px solid white;border-radius:25px;position:relative;transform:rotate(8deg);transition:transform .35s ease}
@@ -92,9 +104,6 @@ header{height:80px;width:min(1100px,92%);margin:auto;display:flex;align-items:ce
 .float-card small{display:block;color:#bba7d2;margin-top:4px}
 .card-one{top:65px;right:0}
 .card-two{bottom:65px;left:0}
-@keyframes shake{0%{translate:-9px -5px;rotate:-5deg}25%{translate:8px 7px;rotate:5deg}50%{translate:-7px 8px;rotate:4deg}75%{translate:9px -7px;rotate:-5deg}100%{translate:-9px -5px;rotate:-5deg}}
-#visual.shaking .core{animation:coreShake .11s 3, float 4s infinite ease-in-out}
-@keyframes coreShake{0%,100%{rotate:-8deg;translate:0 0}35%{rotate:-12deg;translate:-4px 1px}70%{rotate:-4deg;translate:4px -1px}}
 section.content{width:min(850px,92%);margin:70px auto;text-align:center;padding:35px 0}
 h2{font-size:clamp(26px,4vw,40px);line-height:1.8}
 h2 span{color:#c18aff}
@@ -211,6 +220,11 @@ footer{border-top:1px solid #ffffff18;padding:25px 4%;text-align:center;color:#a
 <div class="tag">● معرفی ربات سلف تلگرام</div>
 <h1><span>ربات سلف</span><span>کم‌هزینه و بی‌دردسر</span></h1>
 <p>کارهای تکراری تلگرام را ساده‌تر و سریع‌تر انجام بده.</p>
+<div class="hero-links" aria-label="لینک‌های تلگرام">
+<a class="neon-link bot-link" href="https://t.me/Bat_self_bot" target="_blank" rel="noopener noreferrer"><span>ربات تلگرام</span></a>
+<a class="neon-link channel-link" href="https://t.me/Bat_self" target="_blank" rel="noopener noreferrer"><span>چنل تلگرام</span></a>
+<a class="neon-link group-link" href="https://t.me/Bat_self" target="_blank" rel="noopener noreferrer"><span>گروه تلگرام</span></a>
+</div>
 <a class="button" href="#about">بیشتر آشنا شو ←</a>
 </div>
 <div class="visual" id="visual">
@@ -357,12 +371,6 @@ if(!menu.contains(event.target)&&!menuButton.contains(event.target))menu.classLi
 });
 // FIX: close the menu when a link inside it is clicked.
 menu.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>menu.classList.remove("open")));
-document.querySelectorAll("[data-link]").forEach(link=>{
-link.addEventListener("click",event=>{
-event.preventDefault();
-alert(link.dataset.link==="channel"?"لینک چنل هنوز تنظیم نشده است.":"لینک گپ هنوز تنظیم نشده است.");
-});
-});
 
 const faceStates=[
 {state:"blink",duration:180,weight:3},
@@ -386,23 +394,11 @@ target.className="robot "+selected.state;
 setTimeout(()=>{if(target.isConnected)target.className="robot";},selected.duration);
 }
 function faceConfused(target){target.className="robot confused";setTimeout(()=>target.className="robot",1500);}
-function randomShake(){
-if(Math.random()>.22)return;
-visual.classList.add("shaking");
-setTimeout(()=>visual.classList.remove("shaking"),360);
-}
 function scheduleFace(){
 randomFace(robot);
 if(buddy.classList.contains("visible"))randomFace(buddyRobot);
 setTimeout(scheduleFace,Math.random()*4000+4000);
 }
-// FIX: scheduleShake was undefined, which threw ReferenceError and stopped
-// the rest of the script (startMoving / updateBuddy never ran).
-function scheduleShake(){
-randomShake();
-setTimeout(scheduleShake,Math.random()*20000+25000);
-}
-
 let isDragging=false;
 let isThrowing=false;
 let dragPointerId=null;
@@ -624,7 +620,6 @@ loadChessEngine([
 ]);
 
 setTimeout(scheduleFace,2500);
-setTimeout(scheduleShake,20000);
 startMoving();
 updateBuddy();
 </script>
